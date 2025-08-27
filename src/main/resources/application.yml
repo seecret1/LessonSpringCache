@@ -1,0 +1,24 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5433/example_cache_db
+    username: admin
+    password: admin
+    hikari:
+      schema: example_cache_schema
+      connection-init-sql: CREATE SCHEMA IF NOT EXISTS example_cache_schema
+  jpa:
+    generate-ddl: true
+    show-sql: false
+app:
+  redis:
+    enable: true
+  cache:
+    cacheType: redis
+    cache-names:
+      - users
+      - userById
+    caches:
+      users:
+        expiry: 1m
+      userById:
+        expiry: 1m
